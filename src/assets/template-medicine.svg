@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 880" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="medBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#0c2461" />
+    </linearGradient>
+  </defs>
+  <rect width="630" height="880" rx="32" fill="url(#medBg)" stroke="#60a5fa" stroke-width="6" />
+  <rect x="40" y="40" width="550" height="100" rx="16" fill="rgba(255,255,255,0.12)" />
+  <text x="315" y="100" text-anchor="middle" font-size="32" fill="#bfdbfe" font-family="sans-serif">[薬カード プレースホルダー]</text>
+  <rect x="80" y="180" width="470" height="380" rx="12" fill="rgba(255,255,255,0.06)" stroke="#60a5fa" stroke-dasharray="8 6" stroke-width="3" />
+  <text x="315" y="380" text-anchor="middle" font-size="28" fill="#93c5fd" font-family="sans-serif">illustration frame</text>
+  <rect x="60" y="600" width="510" height="80" rx="10" fill="rgba(255,255,255,0.1)" />
+  <rect x="60" y="700" width="320" height="150" rx="10" fill="rgba(255,255,255,0.1)" />
+  <rect x="400" y="700" width="170" height="150" rx="10" fill="rgba(255,255,255,0.1)" />
+</svg>

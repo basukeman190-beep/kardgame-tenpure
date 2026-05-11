@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 880" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="supBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#831843" />
+      <stop offset="100%" stop-color="#3f0a25" />
+    </linearGradient>
+  </defs>
+  <rect width="630" height="880" rx="32" fill="url(#supBg)" stroke="#f472b6" stroke-width="6" />
+  <rect x="40" y="180" width="550" height="60" fill="rgba(192,192,192,0.5)" />
+  <text x="60" y="222" font-size="28" fill="#e5e7eb" font-family="sans-serif">✚</text>
+  <text x="320" y="222" text-anchor="middle" font-size="26" fill="#fce7f3" font-family="sans-serif">[サポート 名前ゾーン]</text>
+  <rect x="60" y="240" width="510" height="320" rx="6" fill="rgba(255,255,255,0.06)" stroke="#f472b6" stroke-dasharray="8 6" stroke-width="3" />
+  <text x="315" y="410" text-anchor="middle" font-size="28" fill="#fbcfe8" font-family="sans-serif">illustration frame</text>
+  <rect x="60" y="600" width="510" height="240" rx="10" fill="rgba(255,255,255,0.1)" />
+</svg>
