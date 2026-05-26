@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>よかセルフ・デザイン・ラボ | キックオフスライド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css" />
+  <style>
+    :root {
+      --bg-dark:    #0A0F1E;
+      --bg-card:    rgba(255,255,255,0.05);
+      --border:     rgba(0,201,167,0.25);
+      --teal:       #00C9A7;
+      --teal-light: #33D9BC;
+      --orange:     #FF6B35;
+      --amber:      #FFB347;
+      --white:      #FFFFFF;
+      --gray:       #94A3B8;
+      --gray-light: #CBD5E1;
+    }
+
+    .reveal-viewport { background: var(--bg-dark); }
+
+    .reveal {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      color: var(--white);
+    }
+
+    .reveal .slides section {
+      height: 100%;
+      text-align: left;
+      padding: 0 60px;
+      box-sizing: border-box;
+    }
+
+    /* ── グローバルタイポ ── */
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      text-transform: none;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .reveal p, .reveal li { line-height: 1.7; }
+
+    /* ── ユーティリティ ── */
+    .teal   { color: var(--teal); }
+    .orange { color: var(--orange); }
+    .amber  { color: var(--amber); }
+    .gray   { color: var(--gray); }
+    .bold   { font-weight: 700; }
+    .center { text-align: center; }
+
+    /* ── バッジ ── */
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.72em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-teal   { background: rgba(0,201,167,0.18); color: var(--teal); border: 1px solid var(--teal); }
+    .badge-orange { background: rgba(255,107,53,0.18); color: var(--orange); border: 1px solid var(--orange); }
+    .badge-amber  { background: rgba(255,179,71,0.18); color: var(--amber); border: 1px solid var(--amber); }
+
+    /* ── カード ── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      backdrop-filter: blur(8px);
+    }
+    .card-orange { border-color: rgba(255,107,53,0.35); }
+    .card-amber  { border-color: rgba(255,179,71,0.35); }
+
+    /* ── グリッド ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+
+    /* ── 区切り線 ── */
+    .divider {
+      width: 56px; height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--orange));
+      border-radius: 2px;
+      margin: 14px 0 20px;
+    }
+    .divider-center { margin: 14px auto 20px; }
+
+    /* ── スライド共通ヘッダー ── */
+    .slide-label {
+      font-size: 0.65em;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .slide-title {
+      font-size: 1.85em;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    /* ── 矢印フロー ── */
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+    .flow-item { flex: 1; }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      color: var(--teal);
+      font-size: 1.6em;
+      flex-shrink: 0;
+    }
+
+    /* ── 引用ブロック ── */
+    .quote {
+      border-left: 4px solid var(--teal);
+      padding: 16px 24px;
+      background: rgba(0,201,167,0.07);
+      border-radius: 0 12px 12px 0;
+      font-size: 0.88em;
+      line-height: 1.75;
+      color: var(--gray-light);
+    }
+
+    /* ── ナンバーバッジ ── */
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), #0088CC);
+      font-size: 0.85em;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .num-orange { background: linear-gradient(135deg, var(--orange), #CC3300); }
+
+    /* ── ロードマップ ── */
+    .roadmap-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .roadmap-icon {
+      font-size: 1.8em;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── ビジネスモデル収益ブロック ── */
+    .revenue-item {
+      display: flex;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      align-items: flex-start;
+    }
+    .revenue-icon {
+      font-size: 2em;
+      flex-shrink: 0;
+    }
+
+    /* ── フッター ── */
+    .slide-footer {
+      position: absolute;
+      bottom: 24px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.6em;
+      color: rgba(255,255,255,0.25);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 10px;
+    }
+
+    /* ── スライド1：表紙 ── */
+    #slide-cover {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .cover-org-name {
+      font-size: 0.82em;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .cover-title {
+      font-size: 2.4em;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .cover-sub {
+      font-size: 0.88em;
+      color: var(--gray-light);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 640px;
+    }
+    .cover-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .cover-recruit {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--teal), #0099CC);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9em;
+      padding: 12px 28px;
+      border-radius: 10px;
+      letter-spacing: 0.04em;
+    }
+    .cover-speaker {
+      margin-top: 28px;
+      font-size: 0.72em;
+      color: var(--gray);
+    }
+
+    /* ── アニメーション ── */
+    .reveal .slides section .fragment { opacity: 0; transition: opacity 0.4s; }
+    .reveal .slides section .fragment.visible { opacity: 1; }
+
+    /* ── 数値強調 ── */
+    .big-num {
+      font-size: 2.4em;
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .big-num-orange { color: var(--orange); }
+
+    /* ── ステップラベル ── */
+    .step-label {
+      font-size: 0.62em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .step-as  { background: rgba(255,107,53,0.2); color: var(--orange); }
+    .step-to  { background: rgba(0,201,167,0.2);  color: var(--teal); }
+    .step-gap { background: rgba(255,179,71,0.2);  color: var(--amber); }
+
+    /* ── VMVカード ── */
+    .vmv-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      height: 100%;
+      box-sizing: border-box;
+    }
+    .vmv-icon { font-size: 1.6em; margin-bottom: 8px; }
+    .vmv-en {
+      font-size: 0.6em;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .vmv-ja {
+      font-size: 1em;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+    .vmv-body {
+      font-size: 0.72em;
+      line-height: 1.7;
+      color: var(--gray-light);
+    }
+
+    /* ── チームグリッド ── */
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .team-icon { font-size: 1.8em; margin-bottom: 8px; }
+    .team-dept {
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .team-role {
+      font-size: 0.68em;
+      color: var(--gray-light);
+      line-height: 1.6;
+    }
+
+    /* ── イベントフロー ── */
+    .event-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      flex: 1;
+    }
+    .event-step-icon { font-size: 1.8em; margin-bottom: 6px; }
+    .event-step-title {
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .event-step-body {
+      font-size: 0.65em;
+      color: var(--gray);
+      line-height: 1.55;
+    }
+    .event-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--teal);
+      font-size: 1.4em;
+      flex-shrink: 0;
+      padding: 0 6px;
+    }
+
+    /* ── CTAブロック ── */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(0,201,167,0.15), rgba(255,107,53,0.1));
+      border: 1px solid rgba(0,201,167,0.4);
+      border-radius: 16px;
+      padding: 28px 32px;
+      text-align: center;
+    }
+    .cta-title {
+      font-size: 1.3em;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .cta-body {
+      font-size: 0.8em;
+      color: var(--gray-light);
+      line-height: 1.75;
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- スライド 1：表紙                          -->
+    <!-- ══════════════════════════════════════════ -->
+    <section id="slide-cover">
+      <!-- 装飾的な背景グロー -->
+      <div class="cover-bg-circle" style="width:500px;height:500px;background:var(--teal);top:-150px;right:-120px;"></div>
+      <div class="cover-bg-circle" style="width:350px;height:350px;background:var(--orange);bottom:-80px;left:-80px;"></div>
+
+      <div class="cover-org-name">✦ Yoka Self-Design Lab</div>
+
+      <h1 class="cover-title">
+        若者の力で、<br />
+        <span class="teal">福岡の健康</span>をアップデートする。
+      </h1>
+
+      <p class="cover-sub">
+        薬学エビデンス × IT × エンタメで社会実装を仕掛けるギルドへようこそ<br />
+        <strong class="white">「よかセルフ・デザイン・ラボ」コアメンバー募集・キックオフ</strong>
+      </p>
+
+      <div class="cover-tags">
+        <span class="badge badge-teal">薬学 × エビデンス</span>
+        <span class="badge badge-orange">IT × ゲーム開発</span>
+        <span class="badge badge-amber">エンタメ × 体験設計</span>
+        <span class="badge badge-teal">産学官 ハブ</span>
+      </div>
+
+      <div class="cover-recruit">
+        🚀 コアメンバー、募集中
+      </div>
+
+      <p class="cover-speaker">Speaker：〇〇 〇〇（代表）</p>
+
+      <div class="slide-footer">
+        <span>Yoka Self-Design Lab</span>
+        <span>1 / 8</span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- スライド 2：社会課題                      -->
+    <!-- ══════════════════════════════════════════ -->
+    <section style="padding-top: 48px; position: relative;">
+      <div class="slide-label">▸ 社会課題</div>
+      <h2 class="slide-title">なぜ、私たちが<span class="teal">今</span>動く必要があるのか？</h2>
+      <div class="divider"></div>
+
+      <div class="grid-2" style="gap:24px; margin-top: 4px;">
+
+        <!-- As is -->
+        <div class="card card-orange">
+          <div class="step-label step-as">As is ／ 現状</div>
+          <ul style="list-style:none; padding:0; margin:0; font-size:0.82em; line-height:1.9;">
+            <li>💊 <strong>市販薬の無駄買い・残薬・OD（乱用）</strong>が若者で深刻化</li>
+            <li>📄 行政・企業の<strong>「正しいけど退屈な正論」</strong>は若者に届かない</li>
+            <li>📱 既存ヘルスケアアプリはマンネリ化、離脱率が高い</li>
+          </ul>
+        </div>
+
+        <!-- To be -->
+        <div class="card">
+          <div class="step-label step-to">To be ／ 理想</div>
+          <ul style="list-style:none; padding:0; margin:0; font-size:0.82em; line-height:1.9;">
+            <li>🌱 若者が<strong>自発的に健康を「セルフ・デザイン」</strong>するカルチャー</li>
+            <li>📲 楽しさとエビデンスが<strong>スマホに自然に溶け込んでいる未来</strong></li>
+            <li>🤝 産学官が連携し、持続的な健康エコシステムが機能する社会</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GAP -->
+      <div class="card card-amber" style="margin-top:20px; padding: 18px 24px;">
+        <div class="step-label step-gap" style="margin-bottom:10px;">💡 GAP ／ 私たちの存在意義</div>
+        <div style="font-size:0.88em; line-height:1.75; color: var(--gray-light);">
+          「届かない正論」と「若者の無関心」の間には、<strong class="white">「楽しさの翻訳者」</strong>が欠如している。<br />
+          大人たちの正論を、若者が夢中になる<span class="amber"><strong>楽しいエンタメ</strong></span>に変換するハブ——それが私たちだ。
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Yoka Self-Design Lab</span>
+        <span>2 / 8</span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- スライド 3：VMV（理念）                   -->
+    <!-- ══════════════════════════════════════════ -->
+    <section style="padding-top: 48px; position: relative;">
+      <div class="slide-label">▸ 組織理念</div>
+      <h2 class="slide-title">よかセルフ・デザイン・ラボの<span class="teal">背骨</span>（VMV）</h2>
+      <div class="divider"></div>
+
+      <div class="grid-3" style="margin-top: 6px; margin-bottom: 18px;">
+
+        <div class="vmv-card">
+          <div class="vmv-icon">🔭</div>
+          <div class="vmv-en">Vision</div>
+          <div class="vmv-ja">目指す未来</div>
+          <div class="vmv-body">
+            <strong class="teal">福岡の健康を守り、増進する。</strong><br /><br />
+            福岡の若者が自らの企画と行動力で、ゼロから社会にムーブメントを起こす。
+          </div>
+        </div>
+
+        <div class="vmv-card">
+          <div class="vmv-icon">🎯</div>
+          <div class="vmv-en">Mission</div>
+          <div class="vmv-ja">果たすべき使命</div>
+          <div class="vmv-body">
+            行政・企業の「届きにくい正論」を若者のスタンスで<strong class="white">健康無関心層の心へと届ける。</strong><br /><br />
+            福岡の若者から、社会全体へ健康のムーブメントを巻き起こす。
+          </div>
+        </div>
+
+        <div class="vmv-card">
+          <div class="vmv-icon">⚡</div>
+          <div class="vmv-en">Value</div>
+          <div class="vmv-ja">3大行動指針</div>
+          <div class="vmv-body">
+            <div style="margin-bottom:8px;">
+              <span class="teal">①</span> <strong>専門性</strong><br />
+              <span style="font-size:0.92em;">薬学エビデンスを核にしたマルチな専門性</span>
+            </div>
+            <div style="margin-bottom:8px;">
+              <span class="orange">②</span> <strong>エンタメ性</strong><br />
+              <span style="font-size:0.92em;">「楽しい」から始める（アプリ・ゲーム・謎解き）</span>
+            </div>
+            <div>
+              <span class="amber">③</span> <strong>中立性</strong><br />
+              <span style="font-size:0.92em;">産学官を繋ぐピュアなハブになる</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote" style="font-size:0.78em;">
+        「義務感や命令では人は動かない。アプリ、ゲーム、SNS——ターゲットが思わずやりたくなる<strong class="white">『楽しさ』</strong>を仕掛けの真ん中に置く。学生というピュアな立場を活かし、行政・大企業・ベンチャー・市民を巻き込み、<strong class="white">全員にメリットがある仕組みを作る。</strong>」
+      </div>
+
+      <div class="slide-footer">
+        <span>Yoka Self-Design Lab</span>
+        <span>3 / 8</span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- スライド 4：強み・チーム編成              -->
+    <!-- ══════════════════════════════════════════ -->
+    <section style="padding-top: 48px; position: relative;">
+      <div class="slide-label">▸ 私たちの強み</div>
+      <h2 class="slide-title">アイデアで終わらせない、<span class="teal">社会実装</span>のプロ集団</h2>
+      <div class="divider"></div>
+
+      <div class="quote" style="margin-bottom: 18px;">
+        「私たちの団体は、薬学部の確かなエビデンスを軸に、ITやデザイン、ビジネスを学ぶ他学部の優秀な学生が、それぞれの専門性を持ち寄って<strong class="white">自力で運営</strong>している組織です。だからこそ、<strong class="teal">アイデアだけで終わらせず、社会実装まで一気通貫で行えます。</strong>」
+      </div>
+
+      <div style="font-size: 0.72em; color: var(--gray); margin-bottom: 12px; text-align: center; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700;">⚔️ ギルドの布陣 ⚔️</div>
+
+      <div class="grid-4">
+        <div class="team-card">
+          <div class="team-icon">🧬</div>
+          <div class="team-dept">薬学部</div>
+          <div class="team-role">
+            医薬学的な<br />信頼性・正確な知識<br />科学的根拠（エビデンス）<br />の担保
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-icon">💻</div>
+          <div class="team-dept">情報・工学系</div>
+          <div class="team-role">
+            アプリ開発<br />Webサイト構築<br />データ分析<br />インフラ設計
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-icon">🎨</div>
+          <div class="team-dept">芸術・デザイン系</div>
+          <div class="team-role">
+            カードゲームデザイン<br />UI / UX設計<br />若者を惹きつける<br />ビジュアル制作
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-icon">📊</div>
+          <div class="team-dept">経済・商学系</div>
+          <div class="team-role">
+            予算・資金管理<br />企業への協賛提案<br />組織マネジメント<br />BizDev戦略
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Yoka Self-Design Lab</span>
+        <span>4 / 8</span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- スライド 5：プロジェクト①カードゲーム    -->
+    <!-- ══════════════════════════════════════════ -->
+    <section style="padding-top: 48px; position: relative;">
+      <div class="slide-label">▸ Project 01</div>
+      <h2 class="slide-title">薬学メカニズムを学ぶ、<span class="orange">バイブスの高いゲーム</span>開発</h2>
+      <div class="divider"></div>
+
+      <div class="grid-2" style="gap: 24px; margin-top: 4px;">
+        <div>
+          <div class="card" style="margin-bottom: 18px;">
+            <div style="font-size: 0.7em; font-weight: 700; color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px;">🃏 コンセプト</div>
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.82em; line-height: 1.9;">
+              <li>🎮 オーバードーズ防止・薬の適正利用をテーマにした<strong>モバイルカードゲーム</strong></li>
+              <li>📱 ポケモンカードゲームアプリのような<strong>洗練されたUI/UX</strong>を追求</li>
+              <li>🧬 裏側には薬学部の確かなロジックを仕込む——<strong>楽しさ × エビデンス</strong></li>
+            </ul>
+          </div>
+
+          <div class="card card-orange">
+            <div style="font-size: 0.7em; font-weight: 700; color: var(--orange); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px;">🎯 ターゲット効果</div>
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.78em; line-height: 1.85;">
+              <li>✅ 薬の知識を「遊びながら」自然に習得</li>
+              <li>✅ SNSシェアで口コミ拡散→若者リーチ</li>
+              <li>✅ アプリ内でエビデンス・アフィリエイト展開</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="background: linear-gradient(135deg, rgba(0,201,167,0.15), rgba(0,80,120,0.2)); border: 1px solid var(--teal); border-radius: 16px; padding: 24px; text-align: center;">
+            <div style="font-size: 2.8em; margin-bottom: 8px;">🃏</div>
+            <div style="font-size: 0.75em; font-weight: 700; color: var(--teal); margin-bottom: 6px;">CARD DESIGN</div>
+            <div style="font-size: 0.72em; color: var(--gray-light); line-height: 1.6;">
+              ウイルスカード / 細菌カード<br />
+              薬カード / サポートカード<br />
+              <strong class="white">4種×バトル形式で薬学を体感</strong>
+            </div>
+          </div>
+
+          <div style="background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(180,0,80,0.1)); border: 1px solid var(--orange); border-radius: 16px; padding: 18px; text-align: center;">
+            <div style="font-size: 0.68em; color: var(--gray); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em;">開発ロール</div>
+            <div style="font-size: 0.78em; color: var(--gray-light); line-height: 1.8;">
+              <span class="teal">薬学</span>：カードロジック設計<br />
+              <span class="orange">IT</span>：アプリ実装・バックエンド<br />
+              <span class="amber">デザイン</span>：UI/UX・カード絵師
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Yoka Self-Design Lab</span>
+        <span>5 / 8</span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- スライド 6：プロジェクト②体験型イベント  -->
+    <!-- ══════════════════════════════════════════ -->
+    <section style="padding-top: 48px; position: relative;">
+      <div class="slide-label">▸ Project 02</div>
+      <h2 class="slide-title">「実際に歩く体験」でエビデンスを<span class="teal">身をもって実感</span>させる</h2>
+      <div class="divider"></div>
+
+      <!-- イベントフロー -->
+      <div style="display:flex; align-items:stretch; gap: 0; margin-bottom: 20px;">
+        <div class="event-step">
+          <div class="event-step-icon">🏙️</div>
+          <div class="event-step-title">STEP 1：街を歩く</div>
+          <div class="event-step-body">天神・博多エリアを<br />参加者が実際に散策<br />「楽しい！」体験を先行</div>
+        </div>
+        <div class="event-arrow">→</div>
+        <div class="event-step">
+          <div class="event-step-icon">📊</div>
+          <div class="event-step-title">STEP 2：データを突きつける</div>
+          <div class="event-step-body">歩数データを計測後<br />薬学エビデンスを<br />リアルタイムで提示</div>
+        </div>
+        <div class="event-arrow">→</div>
+        <div class="event-step" style="border-color: rgba(0,201,167,0.5);">
+          <div class="event-step-icon">💡</div>
+          <div class="event-step-title">STEP 3：ギャップに気づく</div>
+          <div class="event-step-body">「え、これだけ歩かないと<br />いけないの!?」<br /><strong class="teal">自発的な行動変容（ナッジ）</strong></div>
+        </div>
+      </div>
+
+      <!-- 中之条研究 ハイライト -->
+      <div class="card card-amber" style="padding: 20px 26px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div style="text-align: center; flex-shrink: 0;">
+            <div class="big-num">8,000</div>
+            <div style="font-size: 0.62em; color: var(--gray); margin-top: 2px;">歩 / 日</div>
+          </div>
+          <div style="font-size: 0.7em; color: rgba(255,255,255,0.2); font-size: 1.6em;">＋</div>
+          <div style="text-align: center; flex-shrink: 0;">
+            <div class="big-num" style="color: var(--amber);">20</div>
+            <div style="font-size: 0.62em; color: var(--gray); margin-top: 2px;">分 / 速歩き</div>
+          </div>
+          <div style="font-size: 1.4em; color: var(--teal); flex-shrink: 0;">＝</div>
+          <div style="flex: 1;">
+            <div style="font-size: 0.78em; font-weight: 700; color: var(--amber); margin-bottom: 4px;">🔬 中之条研究が示す「健康の黄金比率」</div>
+            <div style="font-size: 0.7em; color: var(--gray-light); line-height: 1.65;">
+              生活習慣病・うつ病・認知症など多くの疾病リスクを大幅に低減。<br />
+              理想と現実のギャップを<strong class="white">体感させることで自発的な行動変容を促す。</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 14px;">
+        <div class="card" style="flex:1; padding: 14px 18px; font-size: 0.75em;">
+          <strong class="teal">📍 会場</strong><br />天神・博多エリア（街全体がフィールド）
+        </div>
+        <div class="card" style="flex:1; padding: 14px 18px; font-size: 0.75em;">
+          <strong class="orange">🤝 連携先</strong><br />新生堂薬局 etc.（O2Oクーポン連動）
+        </div>
+        <div class="card" style="flex:1; padding: 14px 18px; font-size: 0.75em;">
+          <strong class="amber">📈 効果測定</strong><br />歩数・購買行動・アプリDL数
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Yoka Self-Design Lab</span>
+        <span>6 / 8</span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- スライド 7：ビジネスモデル                -->
+    <!-- ══════════════════════════════════════════ -->
+    <section style="padding-top: 48px; position: relative;">
+      <div class="slide-label">▸ ビジネスモデル</div>
+      <h2 class="slide-title">学生ボランティアで終わらない、<span class="teal">自立して稼ぐ</span>エコシステム</h2>
+      <div class="divider"></div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px;">
+
+        <div class="revenue-item">
+          <div class="revenue-icon">🏪</div>
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+              <span style="font-size:0.7em; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal);">収益源 ① O2O 送客報酬</span>
+            </div>
+            <div style="font-size: 0.8em; color: var(--gray-light); line-height: 1.7;">
+              新生堂薬局などの地元店舗へ若者をイベント・クーポンで誘導。<br />
+              <strong class="white">送客実績に対する成果報酬 ＋ 協賛金</strong>を獲得。"ふくおか散歩アプリ"連携で若年層リーチの課題を解決。
+            </div>
+          </div>
+        </div>
+
+        <div class="revenue-item" style="border-color: rgba(255,107,53,0.35);">
+          <div class="revenue-icon">💊</div>
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+              <span style="font-size:0.7em; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--orange);">収益源 ② エビデンス・アフィリエイト</span>
+            </div>
+            <div style="font-size: 0.8em; color: var(--gray-light); line-height: 1.7;">
+              薬学生が<strong class="white">科学的根拠に基づいて厳選した</strong>健康食品・ケア製品のみをアプリ内で推奨。<br />
+              購入時の成果報酬を得る——<span class="orange">信頼性こそが最大の差別化</span>。
+            </div>
+          </div>
+        </div>
+
+        <div class="revenue-item" style="border-color: rgba(255,179,71,0.35);">
+          <div class="revenue-icon">🏛️</div>
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+              <span style="font-size:0.7em; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber);">収益源 ③ 公的予算・コンテスト賞金</span>
+            </div>
+            <div style="font-size: 0.8em; color: var(--gray-light); line-height: 1.7;">
+              福岡市「<strong class="white">福岡100</strong>」に関わる公的助成金を初期開発費に充当。<br />
+              ビジネスコンテストの賞金で実績と認知度を同時に獲得。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; font-size: 0.78em; color: var(--gray-light); background: rgba(0,201,167,0.07); border-radius: 10px; padding: 12px;">
+        <strong class="teal">三方良しのエコシステム</strong>：
+        若者（楽しく学ぶ）🤝 企業（若年層リーチ）🤝 社会（健康増進・医療費削減）
+      </div>
+
+      <div class="slide-footer">
+        <span>Yoka Self-Design Lab</span>
+        <span>7 / 8</span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- スライド 8：ロードマップ＋メッセージ      -->
+    <!-- ══════════════════════════════════════════ -->
+    <section style="padding-top: 48px; position: relative;">
+      <div class="slide-label">▸ Next Action</div>
+      <h2 class="slide-title">福岡の、そして<span class="teal">君の未来</span>をデザインしよう</h2>
+      <div class="divider"></div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+
+        <div class="roadmap-step">
+          <div class="roadmap-icon">🧩</div>
+          <div>
+            <div style="display:flex; align-items:center; gap: 8px; margin-bottom: 4px;">
+              <span class="badge badge-teal" style="font-size:0.6em;">STEP 01</span>
+              <strong style="font-size:0.88em;">コアメンバーの確定 × 開発チームの結成</strong>
+            </div>
+            <div style="font-size: 0.74em; color: var(--gray);">各学部の専門性を持ったメンバーを集め、ギルドを正式に立ち上げる。</div>
+          </div>
+        </div>
+
+        <div class="roadmap-step">
+          <div class="roadmap-icon">🤝</div>
+          <div>
+            <div style="display:flex; align-items:center; gap: 8px; margin-bottom: 4px;">
+              <span class="badge badge-orange" style="font-size:0.6em;">STEP 02</span>
+              <strong style="font-size:0.88em;">地元先進企業へのヒアリング・協賛提案（外堀戦略）</strong>
+            </div>
+            <div style="font-size: 0.74em; color: var(--gray);">新生堂薬局をはじめとする福岡の先進企業へアプローチし、実績と信頼を積み上げる。</div>
+          </div>
+        </div>
+
+        <div class="roadmap-step" style="border-color: rgba(0,201,167,0.5);">
+          <div class="roadmap-icon">🚀</div>
+          <div>
+            <div style="display:flex; align-items:center; gap: 8px; margin-bottom: 4px;">
+              <span class="badge badge-teal" style="font-size:0.6em;">STEP 03</span>
+              <strong style="font-size:0.88em;" class="teal">プロトタイプイベント実施 → 「福岡100」へ公式参入！</strong>
+            </div>
+            <div style="font-size: 0.74em; color: var(--gray);">実績を引っ提げて公的認定を獲得。スタートアップとして正式に社会に打って出る。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div class="cta-title">
+          「<span class="teal">サークル</span>」じゃない、<span class="orange">「スタートアップ」</span>を始めよう。
+        </div>
+        <div class="cta-body">
+          君の専門性を、この街の健康のために貸してください。<br />
+          <strong class="white">一緒にワクワクするムーブメントを起こそう。</strong><br /><br />
+          このスライドを見ているあなたが、次世代の福岡を動かす当事者だ。
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Yoka Self-Design Lab — よかセルフ・デザイン・ラボ</span>
+        <span>8 / 8</span>
+      </div>
+    </section>
+
+  </div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    center: false,
+    width: 1280,
+    height: 720,
+    margin: 0,
+    minScale: 0.2,
+    maxScale: 2.0,
+    controls: true,
+    progress: true,
+    keyboard: true,
+    overview: true,
+    touch: true,
+  });
+</script>
+</body>
+</html>
